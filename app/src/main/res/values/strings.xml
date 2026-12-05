@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">VidCraft AI</string>
+    <string name="app_tagline">Imagine • Prompt • Create</string>
+    <string name="tab_create">Create</string>
+    <string name="tab_history">History</string>
+    <string name="tab_settings">Settings</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="prompt_hint_en">Describe your video scene in English or Urdu…</string>
+    <string name="prompt_hint_ur">اپنی ویڈیو کا منظر اردو یا انگریزی میں لکھیں…</string>
+    <string name="upload_image">Upload Start Image</string>
+    <string name="change_image">Change Image</string>
+    <string name="remove_image">Remove Image</string>
+    <string name="generate_video">Generate Video</string>
+    <string name="enhance_prompt">AI Storyboard</string>
+    <string name="duration_30s">30 sec</string>
+    <string name="duration_40s">40 sec</string>
+    <string name="quality_hd">HD 1080p</string>
+    <string name="quality_sd">Standard 720p</string>
+    <string name="retry_job">Retry Job</string>
+    <string name="preview_video">Preview</string>
+    <string name="download_video">Save to Gallery</string>
+</resources>

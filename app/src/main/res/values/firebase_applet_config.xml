@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-vidcraft-1a09b78c-9f2a-41e8-91a4-9b40c50931cc</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld6FUAuAAAAAOU6Q-VY64WOR-RZu_H0KYzGyyTA</string>
+</resources>

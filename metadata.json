@@ -1,0 +1,6 @@
+{
+  "name": "VidCraft AI",
+  "description": "AI video generator supporting Text-to-Video and Image-to-Video in Urdu and English with 30s and 40s scene extensions, style presets, background job queue, history, and daily credit tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

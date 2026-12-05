@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "UserQuotaProfile": {
+      "title": "UserQuotaProfile",
+      "description": "Tracks daily free app credits and generation counters for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google Sign-In."
+        },
+        "dailyCreditLimit": {
+          "type": "integer",
+          "description": "Daily free app credit cap (fixed at 2)."
+        },
+        "creditsUsedToday": {
+          "type": "integer",
+          "description": "Number of credits consumed on lastResetDate."
+        },
+        "lastResetDate": {
+          "type": "string",
+          "description": "UTC date YYYY-MM-DD when creditsUsedToday was last reset."
+        },
+        "totalVideosGenerated": {
+          "type": "integer",
+          "description": "Lifetime completed video count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyCreditLimit",
+        "creditsUsedToday",
+        "lastResetDate",
+        "totalVideosGenerated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoJob": {
+      "title": "VideoJob",
+      "description": "Represents an AI video generation task and history item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["TEXT_TO_VIDEO", "IMAGE_TO_VIDEO"]
+        },
+        "originalPrompt": {
+          "type": "string",
+          "description": "User prompt in Urdu or English."
+        },
+        "promptLanguage": {
+          "type": "string",
+          "enum": ["EN", "UR"]
+        },
+        "style": {
+          "type": "string",
+          "enum": ["CARTOON", "REALISTIC", "CINEMATIC", "NATURE", "ANIMATION"]
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Target duration: 30 or 40 seconds."
+        },
+        "resolution": {
+          "type": "string",
+          "enum": ["HD_1080P", "STANDARD_720P"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["QUEUED", "ENHANCING", "GENERATING", "DOWNLOADING", "COMPLETED", "FAILED"]
+        },
+        "progressPercent": {
+          "type": "integer"
+        },
+        "currentSegment": {
+          "type": "integer"
+        },
+        "totalSegments": {
+          "type": "integer"
+        },
+        "statusMessage": {
+          "type": "string"
+        },
+        "creditsCharged": {
+          "type": "integer"
+        },
+        "enhancedPrompt": {
+          "type": "string"
+        },
+        "falRequestId": {
+          "type": "string"
+        },
+        "remoteVideoUrl": {
+          "type": "string"
+        },
+        "localFileName": {
+          "type": "string"
+        },
+        "sourceImageSummary": {
+          "type": "string"
+        },
+        "estimatedSecondsLeft": {
+          "type": "integer"
+        },
+        "errorMessage": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "originalPrompt",
+        "promptLanguage",
+        "style",
+        "durationSeconds",
+        "resolution",
+        "status",
+        "progressPercent",
+        "currentSegment",
+        "totalSegments",
+        "statusMessage",
+        "creditsCharged",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserQuotaProfile" },
+      "description": "User daily credit quota and profile metadata."
+    },
+    "/users/{userId}/videoJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/VideoJob" },
+      "description": "User-owned video generation queue jobs and history."
+    }
+  }
+}
